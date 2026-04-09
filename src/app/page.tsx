@@ -19,9 +19,9 @@ const STATS = [
 ];
 
 const SERVICES = [
-  { title: "The licence", body: "We hold a rare standalone liquor licence with minimal conditions \u2014 one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries \u2014 if you can host there, we can licence it.", img: "/images/bar-setup.jpg" },
-  { title: "The bar", body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar \u2014 not a fold-out table with plastic cups.", img: "/images/bottles.jpg" },
-  { title: "The crew", body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.", img: "/images/bartender.jpg" },
+  { title: "The licence", body: "We hold a rare standalone liquor licence with minimal conditions \u2014 one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries \u2014 if you can host there, we can licence it.", img: "/images/card-licence.jpg" },
+  { title: "The bar", body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar \u2014 not a fold-out table with plastic cups.", img: "/images/card-bar.jpg" },
+  { title: "The crew", body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.", img: "/images/card-crew.jpg" },
 ];
 
 const SELECTIONS = [
