@@ -54,7 +54,7 @@ export default function StatsBar() {
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} className="bg-[#111111] border-y border-white/[0.06]">
+    <section ref={ref} style={{ background: "#111111", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
       <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 py-10">
         {stats.map((s, i) => (
           <motion.div
@@ -62,13 +62,16 @@ export default function StatsBar() {
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: i * 0.1 }}
-            className={`text-center py-6 md:py-0 ${
-              i < 3 ? "border-r border-white/[0.06]" : ""
-            } ${i < 2 ? "border-b md:border-b-0 border-white/[0.06]" : ""} ${
-              i === 2 ? "border-b md:border-b-0 border-white/[0.06]" : ""
-            } ${i === 3 ? "border-b-0" : ""}`}
+            className="text-center py-6 md:py-4 px-4"
+            style={{
+              borderRight: i < 3 ? "1px solid rgba(255,255,255,0.06)" : "none",
+              borderBottom: i < 2 ? "1px solid rgba(255,255,255,0.06)" : "none",
+            }}
           >
-            <div className="text-[#C9A96E] text-4xl font-medium">
+            <div
+              style={{ color: "#C9A96E" }}
+              className="text-4xl font-medium"
+            >
               {s.target !== null ? (
                 <AnimatedNumber
                   target={s.target}
@@ -79,7 +82,10 @@ export default function StatsBar() {
                 s.text
               )}
             </div>
-            <div className="text-white/30 text-xs uppercase tracking-wider mt-1">
+            <div
+              style={{ color: "rgba(255,255,255,0.3)" }}
+              className="text-xs uppercase tracking-wider mt-1"
+            >
               {s.label}
             </div>
           </motion.div>

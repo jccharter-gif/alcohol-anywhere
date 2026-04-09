@@ -16,17 +16,25 @@ export default function Trust() {
         transition={{ duration: 0.7, ease: "easeOut" as const }}
         className="max-w-3xl mx-auto text-center"
       >
-        {/* Open quote */}
-        <span className="text-[#C9A96E]/20 text-6xl font-serif leading-none select-none block mb-6">
+        {/* Open quote — placeholder testimonial, replace with real ones */}
+        <span
+          style={{ color: "rgba(201,169,110,0.2)" }}
+          className="text-6xl font-serif leading-none select-none block mb-6"
+        >
           &ldquo;
         </span>
 
-        {/* Placeholder testimonial — replace with real ones */}
-        <blockquote className="text-[#F5F0E8] text-xl md:text-2xl italic font-serif leading-relaxed">
+        <blockquote
+          style={{ color: "#F5F0E8" }}
+          className="text-xl md:text-2xl italic font-serif leading-relaxed"
+        >
           Hristo sorted our licence in 48 hours and had the bar set up before
           we&apos;d even finished decorating. Absolute legend.
         </blockquote>
-        <p className="text-white/25 text-sm mt-6">
+        <p
+          style={{ color: "rgba(255,255,255,0.25)" }}
+          className="text-sm mt-6"
+        >
           — Sarah &amp; James, Warehouse Wedding, Collingwood
         </p>
       </motion.div>

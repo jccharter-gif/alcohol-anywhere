@@ -3,7 +3,7 @@
 @theme inline {
   --color-gold: #C9A96E;
   --color-dark: #0D0D0D;
-  --color-darkCard: #111111;
+  --color-dark-card: #111111;
   --color-cream: #F5F0E8;
   --color-muted: rgba(255, 255, 255, 0.45);
   --font-sans: var(--font-inter);
@@ -23,11 +23,6 @@ body {
   background: #0D0D0D;
   color: #F5F0E8;
   font-family: Arial, Helvetica, sans-serif;
-}
-
-button {
-  all: unset;
-  cursor: pointer;
 }
 
 a {

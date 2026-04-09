@@ -35,19 +35,22 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-white/[0.06]">
+    <div style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
       <a
         href="#"
         onClick={(e) => {
           e.preventDefault();
           setOpen(!open);
         }}
-        className="flex justify-between items-center py-5 w-full cursor-pointer group"
+        className="flex justify-between items-center py-5 w-full cursor-pointer"
       >
-        <span className="text-[#F5F0E8] text-base font-medium text-left pr-4">
+        <span
+          style={{ color: open ? "#F5F0E8" : "rgba(245,240,232,0.8)" }}
+          className="text-base font-medium text-left pr-4 transition-colors"
+        >
           {q}
         </span>
-        <span className="text-white/30 shrink-0">
+        <span style={{ color: "#C9A96E" }} className="shrink-0">
           {open ? <Minus size={18} /> : <Plus size={18} />}
         </span>
       </a>
@@ -60,7 +63,10 @@ function FaqItem({ q, a }: { q: string; a: string }) {
             transition={{ duration: 0.25, ease: "easeOut" as const }}
             className="overflow-hidden"
           >
-            <p className="text-white/40 text-sm leading-relaxed pt-0 pb-5">
+            <p
+              style={{ color: "rgba(255,255,255,0.4)" }}
+              className="text-sm leading-relaxed pt-0 pb-5"
+            >
               {a}
             </p>
           </motion.div>
@@ -81,7 +87,8 @@ export default function Faq() {
           initial={{ opacity: 0, y: 15 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-[#C9A96E] text-[11px] tracking-[3px] uppercase mb-3"
+          style={{ color: "#C9A96E" }}
+          className="text-[11px] tracking-[3px] uppercase mb-3"
         >
           Common questions
         </motion.p>
@@ -89,7 +96,8 @@ export default function Faq() {
           initial={{ opacity: 0, y: 15 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-[#F5F0E8] text-3xl font-medium mb-16"
+          style={{ color: "#F5F0E8" }}
+          className="text-3xl font-medium mb-16"
         >
           Everything you need to know
         </motion.h2>

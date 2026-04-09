@@ -12,19 +12,27 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden px-6">
       {/* Subtle warm glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.04)_0%,transparent_70%)]" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(201,169,110,0.04) 0%, transparent 70%)",
+        }}
+      />
 
       <div className="relative z-10 max-w-2xl">
         <motion.p
           {...fade(0)}
-          className="text-[#C9A96E] text-[11px] tracking-[3px] uppercase mb-6"
+          style={{ color: "#C9A96E" }}
+          className="text-[11px] tracking-[3px] uppercase mb-6"
         >
           Victoria&apos;s only standalone event licence
         </motion.p>
 
         <motion.h1
           {...fade(150)}
-          className="text-[#F5F0E8] text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight"
+          style={{ color: "#F5F0E8" }}
+          className="text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight"
         >
           Your event.
           <br />
@@ -33,7 +41,8 @@ export default function Hero() {
 
         <motion.p
           {...fade(300)}
-          className="text-white/40 max-w-md mx-auto text-base leading-relaxed mt-6"
+          style={{ color: "rgba(255,255,255,0.4)" }}
+          className="max-w-md mx-auto text-base leading-relaxed mt-6"
         >
           One of Victoria&apos;s rarest liquor licences. Professional bar
           setups. Experienced staff. Making Melbourne events unforgettable
@@ -48,13 +57,15 @@ export default function Hero() {
             href="https://wa.me/61499777321"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center bg-[#C9A96E] text-[#0D0D0D] px-8 py-4 rounded-lg font-medium text-sm hover:opacity-90 transition"
+            style={{ background: "#C9A96E", color: "#0D0D0D" }}
+            className="px-8 py-4 rounded-lg font-medium text-sm inline-flex items-center hover:opacity-90 transition"
           >
             Book a free consult
           </a>
           <a
             href="#services"
-            className="inline-flex items-center border border-white/15 text-[#F5F0E8] px-8 py-4 rounded-lg text-sm hover:border-white/30 transition"
+            style={{ borderColor: "rgba(255,255,255,0.15)", color: "#F5F0E8" }}
+            className="border px-8 py-4 rounded-lg text-sm inline-flex items-center hover:border-white/30 transition"
           >
             View services
           </a>
@@ -62,7 +73,8 @@ export default function Hero() {
 
         <motion.p
           {...fade(600)}
-          className="text-white/25 text-sm mt-5"
+          style={{ color: "rgba(255,255,255,0.25)" }}
+          className="text-sm mt-5"
         >
           or call directly —{" "}
           <a href="tel:0499777321" className="hover:text-white/40 transition-colors">
@@ -72,11 +84,19 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-[1px] bg-[#C9A96E]/40 overflow-hidden rounded-full">
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-[1px] overflow-hidden rounded-full"
+        style={{ background: "rgba(201,169,110,0.4)" }}
+      >
         <motion.div
-          className="w-full h-3 bg-[#C9A96E] rounded-full"
+          className="w-full h-3 rounded-full"
+          style={{ background: "#C9A96E" }}
           animate={{ y: [0, 28, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" as const }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut" as const,
+          }}
         />
       </div>
     </section>

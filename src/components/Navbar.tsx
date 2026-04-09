@@ -30,7 +30,9 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
@@ -49,12 +51,13 @@ export default function Navbar() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="text-[#F5F0E8] text-sm font-medium uppercase tracking-[2px]"
+            style={{ color: "#F5F0E8" }}
+            className="text-sm font-medium uppercase tracking-[2px]"
           >
             Alcohol Anywhere
           </a>
 
-          {/* Desktop nav */}
+          {/* Desktop */}
           <div className="hidden md:flex items-center gap-8">
             {links.map((l) => (
               <a
@@ -64,7 +67,8 @@ export default function Navbar() {
                   e.preventDefault();
                   scrollTo(l.href);
                 }}
-                className="text-white/40 text-sm hover:text-white/80 transition-colors"
+                style={{ color: "rgba(255,255,255,0.4)" }}
+                className="text-sm hover:!text-white/80 transition-colors"
               >
                 {l.label}
               </a>
@@ -75,7 +79,8 @@ export default function Navbar() {
                 e.preventDefault();
                 scrollTo("#contact");
               }}
-              className="text-[#C9A96E] text-sm px-5 py-2 rounded-full border border-[#C9A96E]/30 hover:border-[#C9A96E]/60 transition-colors"
+              style={{ color: "#C9A96E", borderColor: "rgba(201,169,110,0.3)" }}
+              className="text-sm px-5 py-2 rounded-full border hover:!border-[rgba(201,169,110,0.6)] transition-colors"
             >
               Get a quote
             </a>
@@ -88,7 +93,8 @@ export default function Navbar() {
               e.preventDefault();
               setOpen(true);
             }}
-            className="md:hidden text-[#F5F0E8]"
+            style={{ color: "#F5F0E8" }}
+            className="md:hidden"
             aria-label="Open menu"
           >
             <Menu size={24} />
@@ -105,7 +111,8 @@ export default function Navbar() {
               e.preventDefault();
               setOpen(false);
             }}
-            className="absolute top-5 right-6 text-[#F5F0E8]"
+            style={{ color: "#F5F0E8" }}
+            className="absolute top-5 right-6"
             aria-label="Close menu"
           >
             <X size={28} />
@@ -120,7 +127,8 @@ export default function Navbar() {
                   setOpen(false);
                   setTimeout(() => scrollTo(l.href), 100);
                 }}
-                className="text-[#F5F0E8] text-2xl hover:text-[#C9A96E] transition-colors"
+                style={{ color: "#F5F0E8" }}
+                className="text-2xl hover:opacity-80 transition-opacity"
               >
                 {l.label}
               </a>
@@ -132,7 +140,8 @@ export default function Navbar() {
                 setOpen(false);
                 setTimeout(() => scrollTo("#contact"), 100);
               }}
-              className="text-[#C9A96E] text-2xl px-8 py-3 rounded-full border border-[#C9A96E]/30 mt-4"
+              style={{ color: "#C9A96E", borderColor: "rgba(201,169,110,0.3)" }}
+              className="text-2xl px-8 py-3 rounded-full border mt-4"
             >
               Get a quote
             </a>
