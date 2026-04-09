@@ -184,7 +184,7 @@ export default function Home() {
       {/* Mobile menu */}
       {menuOpen && (
         <div style={{ position: "fixed", inset: 0, zIndex: 100, background: "#0D0D0D", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 40 }}>
-          <div onClick={() => setMenuOpen(false)} style={{ position: "absolute", top: 24, right: 24, color: "#F5F0E8", fontSize: 28, cursor: "pointer" }}>&#x2715;</div>
+          <button onClick={() => setMenuOpen(false)} style={{ position: "absolute", top: 24, right: 24, color: "#F5F0E8", fontSize: 28, cursor: "pointer", background: "none", border: "none" }}>&#x2715;</button>
           {[...NAV_LINKS, { label: "Contact", href: "#contact" }].map((l) => (
             <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); setMenuOpen(false); setTimeout(() => scrollTo(l.href), 100); }} style={{ color: "#F5F0E8", fontSize: 24, textDecoration: "none", fontWeight: 500 }}>{l.label}</a>
           ))}
@@ -213,7 +213,7 @@ export default function Home() {
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" as const }} className="hero-buttons" style={{ display: "flex", gap: 20, marginTop: 48, justifyContent: "center", flexWrap: "wrap" }}>
               <a href="https://wa.me/61499777321" target="_blank" rel="noopener noreferrer" className="hero-btn" style={pBtn}>Book a free consult</a>
-              <a href="#services" className="hero-btn" style={sBtn}>View services</a>
+              <a href="#services" className="hero-btn" onClick={(e) => { e.preventDefault(); scrollTo("#services"); }} style={sBtn}>View services</a>
             </motion.div>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.6 }} style={{ color: "rgba(255,255,255,0.2)", fontSize: 13, marginTop: 24 }}>
               or call directly — <a href="tel:0499777321" style={{ color: "inherit", textDecoration: "none" }}>0499 777 321</a>
@@ -259,12 +259,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ═══ PREMIUM SELECTIONS (NEW) ═══ */}
+        {/* ═══ PREMIUM SELECTIONS ═══ */}
         <section className="section-pad" style={{ padding: "160px 24px", maxWidth: 1152, margin: "0 auto" }}>
           <FI><p style={eb}>What we pour</p></FI>
           <FI delay={0.1}><h2 className="section-heading" style={{ color: "#F5F0E8", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 500, marginBottom: 20 }}>Only the good stuff</h2></FI>
           <FI delay={0.15}><p style={{ color: "rgba(255,255,255,0.4)", fontSize: 16, lineHeight: 1.7, maxWidth: 560, marginBottom: 60 }}>Don Julio 1942. Clase Azul. Hennessy XO. Veuve Clicquot. Belvedere. Four Pillars. Penfolds. We pour what the best bars pour — premium spirits, champagne, local wines, and craft beer. Your guests won&apos;t be drinking house.</p></FI>
-          <div className="selections-grid">
+          <div className="selections-grid grid-3">
             {SELECTIONS.map((item, i) => (
               <FI key={i} delay={0.2 + i * 0.1}>
                 <div style={{ aspectRatio: "3/4", borderRadius: 16, overflow: "hidden", position: "relative" }}>
@@ -325,7 +325,7 @@ export default function Home() {
               <p style={{ color: "rgba(255,255,255,0.4)", lineHeight: 1.8, marginBottom: 24 }}>I&apos;m Hristo Matovski. In 1999, I acquired one of Victoria&apos;s rarest standalone liquor licences — and I&apos;ve been putting it to work ever since. Over 25 years, I&apos;ve helped thousands of event hosts do something most people don&apos;t even know is possible: legally sell alcohol at any venue in Victoria, even ones without their own licence.</p>
               <p style={{ color: "rgba(255,255,255,0.4)", lineHeight: 1.8, marginBottom: 24 }}>From underground warehouse parties to waterfront weddings, corporate launches to community festivals — I&apos;ve seen and served it all. I don&apos;t just hand over a piece of paper. I bring the bar, the crew, and decades of experience making sure your event runs without a hitch.</p>
               <p style={{ color: "rgba(255,255,255,0.5)", fontWeight: 500, lineHeight: 1.8 }}>This isn&apos;t a franchise. It&apos;s not a chain. It&apos;s me, my licence, and a crew I trust. When you call Alcohol Anywhere, you get Hristo.</p>
-              <a href="#contact" style={{ color: "#C9A96E", fontSize: 14, fontWeight: 500, marginTop: 32, textDecoration: "none", display: "inline-block" }}>Get in touch &rarr;</a>
+              <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }} style={{ color: "#C9A96E", fontSize: 14, fontWeight: 500, marginTop: 32, textDecoration: "none", display: "inline-block" }}>Get in touch &rarr;</a>
             </FI>
           </div>
         </section>
@@ -339,7 +339,7 @@ export default function Home() {
           </FI>
         </section>
 
-        {/* ═══ GALLERY (NEW) ═══ */}
+        {/* ═══ GALLERY ═══ */}
         <section id="gallery" className="section-pad" style={{ padding: "160px 24px" }}>
           <div style={{ maxWidth: 1152, margin: "0 auto" }}>
             <FI><p style={eb}>Past events</p></FI>
@@ -396,7 +396,7 @@ export default function Home() {
               <div style={{ color: "rgba(255,255,255,0.2)", fontSize: 12, marginTop: 8 }}>Event liquor licences for all of Victoria</div>
             </div>
             <div style={{ display: "flex", gap: 32, alignItems: "center", flexWrap: "wrap" }}>
-              {FOOTER_LINKS.map((l) => <a key={l.href} href={l.href} style={{ color: "rgba(255,255,255,0.25)", fontSize: 12, textDecoration: "none" }}>{l.label}</a>)}
+              {FOOTER_LINKS.map((l) => <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); scrollTo(l.href); }} style={{ color: "rgba(255,255,255,0.25)", fontSize: 12, textDecoration: "none" }}>{l.label}</a>)}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               <a href="tel:0499777321" style={{ color: "rgba(255,255,255,0.25)", fontSize: 12, textDecoration: "none" }}>0499 777 321</a>
@@ -417,6 +417,8 @@ export default function Home() {
         target="_blank"
         rel="noopener noreferrer"
         style={{ position: "fixed", bottom: 24, right: 24, zIndex: 90, width: 60, height: 60, borderRadius: "50%", background: "#25D366", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(0,0,0,0.3)", transition: "transform 0.2s", textDecoration: "none" }}
+        onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
+        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
       >
         <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
       </a>
