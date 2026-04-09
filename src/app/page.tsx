@@ -19,14 +19,14 @@ const STATS = [
 ];
 
 const SERVICES = [
-  { title: "The licence", body: "We hold a rare standalone liquor licence with minimal conditions \u2014 one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries \u2014 if you can host there, we can licence it.", img: "/images/card-licence.jpg" },
-  { title: "The bar", body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar \u2014 not a fold-out table with plastic cups.", img: "/images/card-bar.jpg" },
-  { title: "The crew", body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.", img: "/images/card-crew.jpg" },
+  { title: "The licence", body: "We hold a rare standalone liquor licence with minimal conditions \u2014 one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries \u2014 if you can host there, we can licence it.", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80" },
+  { title: "The bar", body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar \u2014 not a fold-out table with plastic cups.", img: "https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=800&q=80" },
+  { title: "The crew", body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.", img: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" },
 ];
 
 const SELECTIONS = [
-  { img: "/images/whiskey.jpg", label: "Premium spirits" },
-  { img: "/images/champagne.jpg", label: "Champagne & wine" },
+  { img: "/images/site-1.jpg", label: "Premium spirits" },
+  { img: "/images/site-2.jpg", label: "Champagne & wine" },
   { img: "/images/cocktail-2.jpg", label: "Signature cocktails" },
 ];
 
@@ -48,12 +48,12 @@ const STEPS = [
 ];
 
 const GALLERY_ITEMS = [
-  { img: "/images/cocktail-1.jpg", title: "Signature cocktails", sub: "Crafted for the occasion" },
-  { img: "/images/bar-setup.jpg", title: "Premium bar setup", sub: "Sleek, professional, ready" },
-  { img: "/images/event-1.jpg", title: "Private celebrations", sub: "Birthdays and milestones" },
-  { img: "/images/event-2.jpg", title: "Corporate events", sub: "Impressing clients since 1999" },
-  { img: "/images/bottles.jpg", title: "Top-shelf selections", sub: "Only the best makes our bar" },
-  { img: "/images/event-3.jpg", title: "Festival bars", sub: "High volume, high energy" },
+  { img: "/images/site-4.jpg", title: "Premium collection", sub: "Clase Azul & top-shelf spirits" },
+  { img: "/images/site-3.jpg", title: "Champagne service", sub: "Cristal, Dom P\u00e9rignon & more" },
+  { img: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=80", title: "Wedding celebrations", sub: "Elegant bar service for your day" },
+  { img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80", title: "Corporate events", sub: "Impressing clients since 1999" },
+  { img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800&q=80", title: "Signature cocktails", sub: "Crafted for the occasion" },
+  { img: "https://images.unsplash.com/photo-1575444758702-4a6b9222c016?w=800&q=80", title: "Festival bars", sub: "High volume, high energy" },
 ];
 
 const FAQS = [
@@ -314,8 +314,12 @@ export default function Home() {
         <section id="about" className="section-pad" style={{ padding: "160px 24px", maxWidth: 1152, margin: "0 auto" }}>
           <div className="flex-about">
             <FI style={{ flex: 1, minWidth: 300 }}>
-              <div style={{ aspectRatio: "4/5", width: "100%", borderRadius: 20, overflow: "hidden", border: "1px solid rgba(201,169,110,0.15)" }}>
-                <img src="/images/bartender.jpg" alt="Bartender at work" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div style={{ width: '100%', aspectRatio: '4/5', background: 'linear-gradient(135deg, rgba(201,169,110,0.08) 0%, rgba(201,169,110,0.02) 100%)', borderRadius: '20px', border: '1px solid rgba(201,169,110,0.15)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
+                <div style={{ width: '64px', height: '2px', background: '#C9A96E', borderRadius: '2px' }} />
+                <span style={{ color: '#C9A96E', fontSize: '16px', fontWeight: 500, letterSpacing: '3px', textTransform: 'uppercase' }}>Alcohol</span>
+                <span style={{ color: '#C9A96E', fontSize: '16px', fontWeight: 500, letterSpacing: '3px', textTransform: 'uppercase' }}>Anywhere</span>
+                <div style={{ width: '64px', height: '2px', background: '#C9A96E', borderRadius: '2px' }} />
+                <span style={{ color: 'rgba(201,169,110,0.3)', fontSize: '11px', letterSpacing: '2px', marginTop: '8px' }}>EST. 1999</span>
               </div>
             </FI>
             <FI delay={0.15} style={{ flex: 1, minWidth: 300 }}>
