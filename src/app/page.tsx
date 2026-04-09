@@ -19,9 +19,9 @@ const STATS = [
 ];
 
 const SERVICES = [
-  { title: "The licence", body: "We hold a rare standalone liquor licence with minimal conditions \u2014 one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries \u2014 if you can host there, we can licence it.", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80" },
-  { title: "The bar", body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar \u2014 not a fold-out table with plastic cups.", img: "https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=800&q=80" },
-  { title: "The crew", body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.", img: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" },
+  { title: "The licence", body: "We hold a rare standalone liquor licence with minimal conditions \u2014 one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries \u2014 if you can host there, we can licence it.", img: "/images/card-licence.jpg" },
+  { title: "The bar", body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar \u2014 not a fold-out table with plastic cups.", img: "/images/card-bar.jpg" },
+  { title: "The crew", body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.", img: "/images/card-crew.jpg" },
 ];
 
 const SELECTIONS = [
@@ -50,10 +50,10 @@ const STEPS = [
 const GALLERY_ITEMS = [
   { img: "/images/site-4.jpg", title: "Premium collection", sub: "Clase Azul & top-shelf spirits" },
   { img: "/images/site-3.jpg", title: "Champagne service", sub: "Cristal, Dom P\u00e9rignon & more" },
-  { img: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=80", title: "Wedding celebrations", sub: "Elegant bar service for your day" },
-  { img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80", title: "Corporate events", sub: "Impressing clients since 1999" },
-  { img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800&q=80", title: "Signature cocktails", sub: "Crafted for the occasion" },
-  { img: "https://images.unsplash.com/photo-1575444758702-4a6b9222c016?w=800&q=80", title: "Festival bars", sub: "High volume, high energy" },
+  { img: "/images/gallery-wedding.jpg", title: "Wedding celebrations", sub: "Elegant bar service for your day" },
+  { img: "/images/gallery-corporate.jpg", title: "Corporate events", sub: "Impressing clients since 1999" },
+  { img: "/images/gallery-cocktails.jpg", title: "Signature cocktails", sub: "Crafted for the occasion" },
+  { img: "/images/gallery-festival.jpg", title: "Festival bars", sub: "High volume, high energy" },
 ];
 
 const FAQS = [
