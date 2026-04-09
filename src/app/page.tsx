@@ -51,7 +51,7 @@ const GALLERY_ITEMS = [
   { img: "/images/site-4.jpg", title: "Premium collection", sub: "Clase Azul & top-shelf spirits" },
   { img: "/images/site-3.jpg", title: "Champagne service", sub: "Cristal, Dom P\u00e9rignon & more" },
   { img: "/images/gallery-wedding.jpg", title: "Wedding celebrations", sub: "Elegant bar service for your day" },
-  { img: "/images/gallery-corporate.jpg", title: "Corporate events", sub: "Impressing clients since 1999" },
+  { img: "/images/card-crew.jpg", title: "Corporate events", sub: "Impressing clients since 1999" },
   { img: "/images/gallery-cocktails.jpg", title: "Signature cocktails", sub: "Crafted for the occasion" },
   { img: "/images/gallery-festival.jpg", title: "Festival bars", sub: "High volume, high energy" },
 ];
