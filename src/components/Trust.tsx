@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
 export default function Trust() {
   const ref = useRef<HTMLDivElement>(null);
@@ -16,14 +16,17 @@ export default function Trust() {
         transition={{ duration: 0.7, ease: "easeOut" as const }}
         className="max-w-3xl mx-auto text-center"
       >
-        <span className="text-gold/20 text-6xl font-serif leading-none select-none">
+        {/* Open quote */}
+        <span className="text-[#C9A96E]/20 text-6xl font-serif leading-none select-none block mb-6">
           &ldquo;
         </span>
-        <blockquote className="text-cream text-xl md:text-2xl italic font-serif leading-relaxed -mt-4">
+
+        {/* Placeholder testimonial — replace with real ones */}
+        <blockquote className="text-[#F5F0E8] text-xl md:text-2xl italic font-serif leading-relaxed">
           Hristo sorted our licence in 48 hours and had the bar set up before
           we&apos;d even finished decorating. Absolute legend.
         </blockquote>
-        <p className="text-white/30 text-sm mt-4">
+        <p className="text-white/25 text-sm mt-6">
           — Sarah &amp; James, Warehouse Wedding, Collingwood
         </p>
       </motion.div>

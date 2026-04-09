@@ -23,27 +23,23 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const handler = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => window.removeEventListener("scroll", handler);
   }, []);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
 
   return (
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-black/80 backdrop-blur-md" : "bg-transparent"
+          scrolled
+            ? "bg-black/80 backdrop-blur-md border-b border-white/5"
+            : "bg-transparent"
         }`}
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
@@ -53,12 +49,12 @@ export default function Navbar() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="text-cream text-sm font-medium uppercase tracking-[2px]"
+            className="text-[#F5F0E8] text-sm font-medium uppercase tracking-[2px]"
           >
             Alcohol Anywhere
           </a>
 
-          {/* Desktop */}
+          {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {links.map((l) => (
               <a
@@ -79,33 +75,41 @@ export default function Navbar() {
                 e.preventDefault();
                 scrollTo("#contact");
               }}
-              className="text-gold text-sm px-4 py-1.5 rounded-full border border-gold/30 hover:border-gold/60 transition-colors"
+              className="text-[#C9A96E] text-sm px-5 py-2 rounded-full border border-[#C9A96E]/30 hover:border-[#C9A96E]/60 transition-colors"
             >
               Get a quote
             </a>
           </div>
 
           {/* Mobile hamburger */}
-          <button
-            className="md:hidden text-cream"
-            onClick={() => setOpen(true)}
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setOpen(true);
+            }}
+            className="md:hidden text-[#F5F0E8]"
             aria-label="Open menu"
           >
             <Menu size={24} />
-          </button>
+          </a>
         </div>
       </nav>
 
       {/* Mobile overlay */}
       {open && (
-        <div className="fixed inset-0 z-[60] bg-black flex flex-col items-center justify-center">
-          <button
-            className="absolute top-5 right-6 text-cream"
-            onClick={() => setOpen(false)}
+        <div className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center">
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setOpen(false);
+            }}
+            className="absolute top-5 right-6 text-[#F5F0E8]"
             aria-label="Close menu"
           >
             <X size={28} />
-          </button>
+          </a>
           <div className="flex flex-col items-center gap-10">
             {links.map((l) => (
               <a
@@ -116,7 +120,7 @@ export default function Navbar() {
                   setOpen(false);
                   setTimeout(() => scrollTo(l.href), 100);
                 }}
-                className="text-cream text-2xl hover:text-gold transition-colors"
+                className="text-[#F5F0E8] text-2xl hover:text-[#C9A96E] transition-colors"
               >
                 {l.label}
               </a>
@@ -128,7 +132,7 @@ export default function Navbar() {
                 setOpen(false);
                 setTimeout(() => scrollTo("#contact"), 100);
               }}
-              className="text-gold text-2xl"
+              className="text-[#C9A96E] text-2xl px-8 py-3 rounded-full border border-[#C9A96E]/30 mt-4"
             >
               Get a quote
             </a>

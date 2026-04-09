@@ -18,7 +18,6 @@ function AnimatedNumber({
   useEffect(() => {
     if (!inView || started.current) return;
     started.current = true;
-
     const duration = 1500;
     const steps = 60;
     const increment = target / steps;
@@ -32,7 +31,6 @@ function AnimatedNumber({
         setValue(Math.floor(current));
       }
     }, duration / steps);
-
     return () => clearInterval(interval);
   }, [inView, target]);
 
@@ -45,9 +43,10 @@ function AnimatedNumber({
 }
 
 const stats = [
-  { target: 25, suffix: "+", label: "Years experience" },
-  { target: 1000, suffix: "+", label: "Events licensed" },
-  { target: null, text: "All VIC", label: "Melbourne & regional" },
+  { target: 25, suffix: "+", label: "Years in the game" },
+  { target: null, text: "1", label: "Rare standalone licence" },
+  { target: 1000, suffix: "+", label: "Events delivered" },
+  { target: null, text: "All VIC", label: "Melbourne to regional" },
 ];
 
 export default function StatsBar() {
@@ -55,19 +54,21 @@ export default function StatsBar() {
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} className="bg-[#111111] border-y border-white/5">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 py-10">
+    <section ref={ref} className="bg-[#111111] border-y border-white/[0.06]">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 py-10">
         {stats.map((s, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: i * 0.15 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: i * 0.1 }}
             className={`text-center py-6 md:py-0 ${
-              i < 2 ? "border-b md:border-b-0 md:border-r border-white/10" : ""
-            }`}
+              i < 3 ? "border-r border-white/[0.06]" : ""
+            } ${i < 2 ? "border-b md:border-b-0 border-white/[0.06]" : ""} ${
+              i === 2 ? "border-b md:border-b-0 border-white/[0.06]" : ""
+            } ${i === 3 ? "border-b-0" : ""}`}
           >
-            <div className="text-gold text-4xl font-medium">
+            <div className="text-[#C9A96E] text-4xl font-medium">
               {s.target !== null ? (
                 <AnimatedNumber
                   target={s.target}
@@ -78,7 +79,7 @@ export default function StatsBar() {
                 s.text
               )}
             </div>
-            <div className="text-white/35 text-xs uppercase tracking-wide mt-1">
+            <div className="text-white/30 text-xs uppercase tracking-wider mt-1">
               {s.label}
             </div>
           </motion.div>
