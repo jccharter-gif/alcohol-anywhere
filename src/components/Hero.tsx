@@ -45,13 +45,13 @@ export default function Hero() {
         >
           <a
             href="#contact"
-            className="bg-gold text-dark px-8 py-3.5 rounded-lg font-medium hover:bg-gold/90 transition-colors"
+            className="inline-flex items-center bg-[#C9A96E] text-[#0D0D0D] px-8 py-3.5 rounded-lg font-medium cursor-pointer hover:opacity-90 transition"
           >
             Book a consult
           </a>
           <a
             href="#services"
-            className="border border-white/15 text-cream px-8 py-3.5 rounded-lg hover:border-white/30 transition-colors"
+            className="inline-flex items-center border border-white/15 text-[#F5F0E8] px-8 py-3.5 rounded-lg cursor-pointer hover:border-white/30 transition"
           >
             View services
           </a>

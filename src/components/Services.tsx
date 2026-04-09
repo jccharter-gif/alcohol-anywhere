@@ -41,21 +41,21 @@ export default function Services() {
               key={s.num}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.15, ease: "easeOut" }}
+              transition={{ duration: 0.6, delay: i * 0.15, ease: "easeOut" as const }}
               className="bg-darkCard rounded-xl p-8 border border-white/[0.04] relative overflow-hidden"
             >
               {/* Watermark number */}
-              <span className="absolute top-4 right-4 text-6xl font-medium text-gold/20 leading-none select-none">
+              <span className="absolute top-6 right-6 text-7xl font-medium text-white/[0.04] leading-none select-none pointer-events-none">
                 {s.num}
               </span>
 
               {/* Gold accent bar */}
-              <div className="h-[2px] w-12 bg-gold rounded-full mb-6" />
+              <div className="h-[2px] w-10 bg-[#C9A96E] rounded-full mb-6 relative z-10" />
 
-              <h3 className="text-cream text-lg font-medium mb-3 relative">
+              <h3 className="text-cream text-lg font-medium mb-3 relative z-10">
                 {s.title}
               </h3>
-              <p className="text-white/45 text-sm leading-relaxed relative">
+              <p className="text-white/45 text-sm leading-relaxed relative z-10">
                 {s.desc}
               </p>
             </motion.div>

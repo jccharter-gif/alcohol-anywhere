@@ -55,15 +55,17 @@ export default function StatsBar() {
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} className="bg-darkCard border-y border-white/5">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/5 py-10">
+    <section ref={ref} className="bg-[#111111] border-y border-white/5">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 py-10">
         {stats.map((s, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: i * 0.15 }}
-            className="text-center py-6 md:py-0"
+            className={`text-center py-6 md:py-0 ${
+              i < 2 ? "border-b md:border-b-0 md:border-r border-white/10" : ""
+            }`}
           >
             <div className="text-gold text-4xl font-medium">
               {s.target !== null ? (

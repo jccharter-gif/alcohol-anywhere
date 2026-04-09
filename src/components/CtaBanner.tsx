@@ -13,7 +13,7 @@ export default function CtaBanner() {
         ref={ref}
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, ease: "easeOut" }}
+        transition={{ duration: 0.7, ease: "easeOut" as const }}
         className="max-w-2xl mx-auto relative overflow-hidden border border-gold/15 rounded-2xl p-14 text-center"
       >
         {/* Gold radial glow */}
@@ -29,7 +29,7 @@ export default function CtaBanner() {
           </p>
           <a
             href="#contact"
-            className="inline-block bg-gold text-dark px-10 py-4 rounded-lg font-medium text-base hover:bg-gold/90 transition-colors"
+            className="inline-flex items-center bg-[#C9A96E] text-[#0D0D0D] px-10 py-4 rounded-lg font-medium text-base cursor-pointer hover:opacity-90 transition"
           >
             Book a consult
           </a>

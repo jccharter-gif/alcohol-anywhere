@@ -17,17 +17,17 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="aspect-[4/5] bg-white/[0.03] rounded-2xl border border-white/[0.04] flex items-center justify-center"
+          transition={{ duration: 0.7, ease: "easeOut" as const }}
+          className="aspect-[4/5] w-full bg-white/[0.03] rounded-2xl border border-white/[0.06] flex items-center justify-center"
         >
-          <span className="text-white/15 text-sm">Photo</span>
+          <span className="text-white/10 text-xs tracking-widest uppercase">Photo</span>
         </motion.div>
 
         {/* Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
+          transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" as const }}
         >
           <p className="text-gold text-[11px] tracking-[3px] uppercase mb-3">
             About Hristo
