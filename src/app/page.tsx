@@ -196,9 +196,9 @@ export default function Home() {
         {/* ═══ HERO ═══ */}
         <section style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px 80px", position: "relative" }}>
           <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-            <img src="/images/hero-bar.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.15 }} />
+            <img src="/images/hero-bar.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.20 }} />
           </div>
-          <div style={{ position: "absolute", inset: 0, zIndex: 0, background: "linear-gradient(to bottom, rgba(13,13,13,0.3) 0%, rgba(13,13,13,0.9) 70%, #0D0D0D 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, zIndex: 0, background: "linear-gradient(to bottom, rgba(13,13,13,0.2) 0%, rgba(13,13,13,0.85) 60%, #0D0D0D 100%)" }} />
 
           <div style={{ position: "relative", zIndex: 1 }}>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut" as const }} style={{ color: "#C9A96E", fontSize: 11, letterSpacing: 3, textTransform: "uppercase", marginBottom: 24 }}>
