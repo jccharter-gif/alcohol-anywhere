@@ -26,7 +26,7 @@ export default function Services() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="services" className="py-28 px-6">
+    <section id="services" className="py-32 md:py-40 px-6">
       <div ref={ref} className="max-w-6xl mx-auto">
         <motion.p
           initial={{ opacity: 0, y: 15 }}
@@ -51,7 +51,7 @@ export default function Services() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.15 }}
           style={{ color: "rgba(255,255,255,0.4)" }}
-          className="text-base max-w-2xl leading-relaxed mb-16"
+          className="text-base max-w-2xl leading-relaxed mb-20"
         >
           Most event bar companies just pour drinks. We start where nobody else
           can — with the licence itself. Alcohol Anywhere holds one of
@@ -60,7 +60,7 @@ export default function Services() {
           own licence. Then we bring the bar, the staff, and the experience.
         </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {services.map((s, i) => (
             <motion.div
               key={s.num}
@@ -75,7 +75,7 @@ export default function Services() {
                 background: "#111111",
                 borderColor: "rgba(255,255,255,0.06)",
               }}
-              className="border rounded-xl p-8 relative overflow-hidden group hover:!border-white/[0.12] hover:-translate-y-0.5 transition-all duration-300"
+              className="border rounded-xl p-10 relative overflow-hidden group hover:!border-white/[0.12] hover:-translate-y-1 transition-all duration-300"
             >
               {/* Watermark number */}
               <span
@@ -93,13 +93,13 @@ export default function Services() {
 
               <h3
                 style={{ color: "#F5F0E8" }}
-                className="text-lg font-medium mb-3 relative z-10"
+                className="text-xl font-medium mb-4 relative z-10"
               >
                 {s.title}
               </h3>
               <p
-                style={{ color: "rgba(255,255,255,0.45)" }}
-                className="text-sm leading-relaxed relative z-10"
+                style={{ color: "rgba(255,255,255,0.45)", lineHeight: "1.8" }}
+                className="text-sm relative z-10"
               >
                 {s.desc}
               </p>
@@ -107,7 +107,7 @@ export default function Services() {
               {/* Hover arrow */}
               <span
                 style={{ color: "#C9A96E" }}
-                className="absolute bottom-6 right-6 text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                className="absolute bottom-8 right-8 text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               >
                 &rarr;
               </span>

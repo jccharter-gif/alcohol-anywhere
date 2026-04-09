@@ -8,10 +8,10 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="py-28 px-6">
+    <section id="about" className="py-32 md:py-40 px-6">
       <div
         ref={ref}
-        className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
+        className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center"
       >
         {/* Photo placeholder */}
         <motion.div
@@ -22,7 +22,7 @@ export default function About() {
             background: "rgba(255,255,255,0.03)",
             borderColor: "rgba(255,255,255,0.05)",
           }}
-          className="aspect-[4/5] w-full rounded-2xl border flex items-center justify-center"
+          className="aspect-[4/5] w-full min-h-[500px] rounded-2xl border flex items-center justify-center"
         >
           <span
             style={{ color: "rgba(255,255,255,0.08)" }}
@@ -40,17 +40,27 @@ export default function About() {
         >
           <p
             style={{ color: "#C9A96E" }}
-            className="text-[11px] tracking-[3px] uppercase mb-3"
+            className="text-[11px] tracking-[3px] uppercase mb-4"
           >
             Meet Hristo
           </p>
+
+          {/* Gold accent bar */}
+          <div
+            style={{ background: "#C9A96E" }}
+            className="h-[2px] w-12 rounded-full mb-8"
+          />
+
           <h2
             style={{ color: "#F5F0E8" }}
-            className="text-3xl md:text-4xl font-medium leading-tight mb-6"
+            className="text-3xl md:text-4xl font-medium leading-tight mb-8"
           >
             25 years. One mission. Make Melbourne the party capital.
           </h2>
-          <p style={{ color: "rgba(255,255,255,0.4)" }} className="leading-relaxed text-base">
+          <p
+            style={{ color: "rgba(255,255,255,0.4)" }}
+            className="leading-relaxed text-base"
+          >
             I&apos;m Hristo Matovski. In 1999, I acquired one of Victoria&apos;s
             rarest standalone liquor licences — and I&apos;ve been putting it to
             work ever since. Over 25 years, I&apos;ve helped thousands of event
@@ -60,7 +70,7 @@ export default function About() {
           </p>
           <p
             style={{ color: "rgba(255,255,255,0.4)" }}
-            className="leading-relaxed text-base mt-4"
+            className="leading-relaxed text-base mt-6"
           >
             From underground warehouse parties to waterfront weddings, corporate
             launches to community festivals — I&apos;ve seen and served it all.
@@ -70,7 +80,7 @@ export default function About() {
           </p>
           <p
             style={{ color: "rgba(255,255,255,0.45)" }}
-            className="leading-relaxed text-base mt-4 font-medium"
+            className="leading-relaxed text-base mt-6 font-medium"
           >
             This isn&apos;t a franchise. It&apos;s not a chain. It&apos;s me, my
             licence, and a crew I trust. When you call Alcohol Anywhere, you get
@@ -79,7 +89,7 @@ export default function About() {
           <a
             href="#contact"
             style={{ color: "#C9A96E" }}
-            className="inline-block text-sm font-medium mt-8 hover:tracking-wider transition-all"
+            className="inline-block text-sm font-medium mt-10 hover:tracking-wider transition-all"
           >
             Get in touch &rarr;
           </a>

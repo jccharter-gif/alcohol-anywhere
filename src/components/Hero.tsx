@@ -10,7 +10,7 @@ const fade = (delay: number) => ({
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden px-6">
+    <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden px-6 pb-32">
       {/* Subtle warm glow */}
       <div
         className="absolute inset-0"
@@ -24,15 +24,22 @@ export default function Hero() {
         <motion.p
           {...fade(0)}
           style={{ color: "#C9A96E" }}
-          className="text-[11px] tracking-[3px] uppercase mb-6"
+          className="text-[11px] tracking-[3px] uppercase mb-5"
         >
           Victoria&apos;s only standalone event licence
         </motion.p>
 
+        {/* Gold divider between eyebrow and headline */}
+        <motion.div
+          {...fade(75)}
+          style={{ background: "#C9A96E" }}
+          className="w-16 h-[1px] mx-auto mb-8"
+        />
+
         <motion.h1
           {...fade(150)}
-          style={{ color: "#F5F0E8" }}
-          className="text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight"
+          style={{ color: "#F5F0E8", letterSpacing: "-0.02em" }}
+          className="text-5xl md:text-7xl font-medium leading-[1.1]"
         >
           Your event.
           <br />
@@ -42,7 +49,7 @@ export default function Hero() {
         <motion.p
           {...fade(300)}
           style={{ color: "rgba(255,255,255,0.4)" }}
-          className="max-w-md mx-auto text-base leading-relaxed mt-6"
+          className="max-w-md mx-auto text-base leading-relaxed mt-8"
         >
           One of Victoria&apos;s rarest liquor licences. Professional bar
           setups. Experienced staff. Making Melbourne events unforgettable
@@ -51,21 +58,21 @@ export default function Hero() {
 
         <motion.div
           {...fade(450)}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10"
+          className="flex flex-col sm:flex-row items-center justify-center gap-5 mt-10"
         >
           <a
             href="https://wa.me/61499777321"
             target="_blank"
             rel="noopener noreferrer"
             style={{ background: "#C9A96E", color: "#0D0D0D" }}
-            className="px-8 py-4 rounded-lg font-medium text-sm inline-flex items-center hover:opacity-90 transition"
+            className="min-w-[180px] justify-center px-8 py-4 rounded-lg font-medium text-sm inline-flex items-center hover:opacity-90 transition"
           >
             Book a free consult
           </a>
           <a
             href="#services"
             style={{ borderColor: "rgba(255,255,255,0.15)", color: "#F5F0E8" }}
-            className="border px-8 py-4 rounded-lg text-sm inline-flex items-center hover:border-white/30 transition"
+            className="min-w-[180px] justify-center border px-8 py-4 rounded-lg text-sm inline-flex items-center hover:border-white/30 transition"
           >
             View services
           </a>
@@ -74,7 +81,7 @@ export default function Hero() {
         <motion.p
           {...fade(600)}
           style={{ color: "rgba(255,255,255,0.25)" }}
-          className="text-sm mt-5"
+          className="text-sm mt-6"
         >
           or call directly —{" "}
           <a href="tel:0499777321" className="hover:text-white/40 transition-colors">

@@ -54,24 +54,34 @@ export default function StatsBar() {
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} style={{ background: "#111111", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 py-10">
+    <section
+      ref={ref}
+      style={{
+        background: "#111111",
+        borderTop: "1px solid rgba(255,255,255,0.06)",
+        borderBottom: "1px solid rgba(255,255,255,0.06)",
+      }}
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 py-14 px-6 md:px-0">
         {stats.map((s, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="text-center py-6 md:py-4 px-4"
+            className="text-center py-8 md:py-6 px-4 rounded-lg md:rounded-none"
             style={{
-              borderRight: i < 3 ? "1px solid rgba(255,255,255,0.06)" : "none",
-              borderBottom: i < 2 ? "1px solid rgba(255,255,255,0.06)" : "none",
+              borderRight:
+                i < 3
+                  ? "1px solid rgba(255,255,255,0.06)"
+                  : "none",
+              background:
+                typeof window !== "undefined" && window.innerWidth < 768
+                  ? "rgba(255,255,255,0.02)"
+                  : "transparent",
             }}
           >
-            <div
-              style={{ color: "#C9A96E" }}
-              className="text-4xl font-medium"
-            >
+            <div style={{ color: "#C9A96E" }} className="text-4xl font-medium">
               {s.target !== null ? (
                 <AnimatedNumber
                   target={s.target}
@@ -84,7 +94,7 @@ export default function StatsBar() {
             </div>
             <div
               style={{ color: "rgba(255,255,255,0.3)" }}
-              className="text-xs uppercase tracking-wider mt-1"
+              className="text-xs uppercase tracking-wider mt-2"
             >
               {s.label}
             </div>

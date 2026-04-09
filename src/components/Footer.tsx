@@ -12,7 +12,7 @@ export default function Footer() {
         background: "#111111",
         borderTop: "1px solid rgba(255,255,255,0.04)",
       }}
-      className="py-12 px-6"
+      className="py-16 px-6"
     >
       <div className="max-w-6xl mx-auto">
         {/* Top row */}
@@ -69,7 +69,7 @@ export default function Footer() {
         {/* Divider */}
         <div
           style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
-          className="my-8"
+          className="my-10"
         />
 
         {/* Bottom row */}

@@ -26,7 +26,7 @@ export default function HowItWorks() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="py-28 px-6">
+    <section className="py-32 md:py-40 px-6">
       <div ref={ref} className="max-w-4xl mx-auto text-center">
         <motion.p
           initial={{ opacity: 0, y: 15 }}
@@ -42,7 +42,7 @@ export default function HowItWorks() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
           style={{ color: "#F5F0E8" }}
-          className="text-3xl md:text-4xl font-medium mb-20"
+          className="text-3xl md:text-4xl font-medium mb-24"
         >
           Three steps. Zero stress.
         </motion.h2>
@@ -50,8 +50,8 @@ export default function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 relative">
           {/* Connecting dashed line — desktop only */}
           <div
-            className="hidden md:block absolute top-7 left-[calc(16.67%+28px)] right-[calc(16.67%+28px)] h-0"
-            style={{ borderTop: "1px dashed rgba(201,169,110,0.3)" }}
+            className="hidden md:block absolute top-8 left-[calc(16.67%+32px)] right-[calc(16.67%+32px)] h-0"
+            style={{ borderTop: "2px dashed rgba(201,169,110,0.3)" }}
           />
 
           {steps.map((s, i) => (
@@ -60,7 +60,7 @@ export default function HowItWorks() {
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
-              className="text-center relative"
+              className="text-center relative px-4 md:px-8"
             >
               <div
                 style={{
@@ -68,19 +68,19 @@ export default function HowItWorks() {
                   color: "#C9A96E",
                   background: "#0D0D0D",
                 }}
-                className="w-14 h-14 rounded-full border-2 flex items-center justify-center text-lg font-medium mx-auto mb-5 relative z-10"
+                className="w-16 h-16 rounded-full border-2 flex items-center justify-center text-xl font-medium mx-auto mb-6 relative z-10"
               >
                 {s.num}
               </div>
               <h3
                 style={{ color: "#F5F0E8" }}
-                className="text-lg font-medium mb-2"
+                className="text-xl font-medium mb-3"
               >
                 {s.title}
               </h3>
               <p
-                style={{ color: "rgba(255,255,255,0.4)" }}
-                className="text-sm leading-relaxed max-w-xs mx-auto"
+                style={{ color: "rgba(255,255,255,0.4)", lineHeight: "1.8" }}
+                className="text-sm max-w-[260px] mx-auto"
               >
                 {s.desc}
               </p>
