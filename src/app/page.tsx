@@ -22,14 +22,17 @@ const SERVICES = [
   {
     title: "The licence",
     body: "We hold a rare standalone liquor licence with minimal conditions — one of the oldest in Victoria. It lets you legally sell alcohol at venues that don\u2019t have their own licence. Warehouses, private properties, parks, galleries — if you can host there, we can licence it.",
+    img: "/images/bar-setup.jpg",
   },
   {
     title: "The bar",
     body: "Full mobile bar setups tailored to your event. From sleek portable units to premium glassware, we bring everything needed to run a proper bar — not a fold-out table with plastic cups.",
+    img: "/images/bottles.jpg",
   },
   {
     title: "The crew",
     body: "RSA-certified bartenders who know service, not just pouring. Professional, presentable, and experienced across weddings, corporate functions, festivals, and private parties.",
+    img: "/images/bartender.jpg",
   },
 ];
 
@@ -297,6 +300,8 @@ export default function Home() {
           .nav-links { display: none; }
           .hamburger { display: block; }
         }
+        .gallery-scroll::-webkit-scrollbar { display: none; }
+        .gallery-scroll { scrollbar-width: none; }
       `}</style>
 
       {/* ═══════════════════ NAVBAR ═══════════════════ */}
@@ -463,99 +468,117 @@ export default function Home() {
             position: "relative",
           }}
         >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" as const }}
-            style={{
-              color: "#C9A96E",
-              fontSize: 11,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-              marginBottom: 24,
-            }}
-          >
-            Victoria&apos;s only standalone event licence
-          </motion.p>
+          {/* Hero background image */}
+          <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+            <img
+              src="/images/hero-bar.jpg"
+              alt=""
+              style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.15 }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: "linear-gradient(to bottom, rgba(13,13,13,0.4) 0%, rgba(13,13,13,0.95) 80%, #0D0D0D 100%)",
+              }}
+            />
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            style={{ width: 48, height: 1, background: "#C9A96E", margin: "0 auto 32px" }}
-          />
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" as const }}
-            style={{
-              color: "#F5F0E8",
-              fontSize: "clamp(36px, 6vw, 72px)",
-              fontWeight: 500,
-              lineHeight: 1.08,
-              letterSpacing: -0.5,
-              margin: 0,
-            }}
-          >
-            Your event.
-            <br />
-            Licensed to serve.
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" as const }}
-            style={{
-              color: "rgba(255,255,255,0.4)",
-              fontSize: 16,
-              lineHeight: 1.7,
-              maxWidth: 480,
-              margin: "28px auto 0",
-            }}
-          >
-            One of Victoria&apos;s rarest liquor licences. Professional bar
-            setups. Experienced staff. Making Melbourne events unforgettable
-            since&nbsp;1999.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" as const }}
-            style={{
-              display: "flex",
-              gap: 20,
-              marginTop: 48,
-              justifyContent: "center",
-              flexWrap: "wrap",
-            }}
-          >
-            <a
-              href="https://wa.me/61499777321"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={primaryBtn}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const }}
+              style={{
+                color: "#C9A96E",
+                fontSize: 11,
+                letterSpacing: 3,
+                textTransform: "uppercase",
+                marginBottom: 24,
+              }}
             >
-              Book a free consult
-            </a>
-            <a href="#services" style={secondaryBtn}>
-              View services
-            </a>
-          </motion.div>
+              Victoria&apos;s only standalone event licence
+            </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            style={{ color: "rgba(255,255,255,0.2)", fontSize: 13, marginTop: 24 }}
-          >
-            or call directly —{" "}
-            <a href="tel:0499777321" style={{ color: "inherit", textDecoration: "none" }}>
-              0499 777 321
-            </a>
-          </motion.p>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              style={{ width: 48, height: 1, background: "#C9A96E", margin: "0 auto 32px" }}
+            />
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" as const }}
+              style={{
+                color: "#F5F0E8",
+                fontSize: "clamp(36px, 6vw, 72px)",
+                fontWeight: 500,
+                lineHeight: 1.08,
+                letterSpacing: -0.5,
+                margin: 0,
+              }}
+            >
+              Your event.
+              <br />
+              Licensed to serve.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" as const }}
+              style={{
+                color: "rgba(255,255,255,0.4)",
+                fontSize: 16,
+                lineHeight: 1.7,
+                maxWidth: 480,
+                margin: "28px auto 0",
+              }}
+            >
+              One of Victoria&apos;s rarest liquor licences. Professional bar
+              setups. Experienced staff. Making Melbourne events unforgettable
+              since&nbsp;1999.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" as const }}
+              style={{
+                display: "flex",
+                gap: 20,
+                marginTop: 48,
+                justifyContent: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              <a
+                href="https://wa.me/61499777321"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={primaryBtn}
+              >
+                Book a free consult
+              </a>
+              <a href="#services" style={secondaryBtn}>
+                View services
+              </a>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.6 }}
+              style={{ color: "rgba(255,255,255,0.2)", fontSize: 13, marginTop: 24 }}
+            >
+              or call directly —{" "}
+              <a href="tel:0499777321" style={{ color: "inherit", textDecoration: "none" }}>
+                0499 777 321
+              </a>
+            </motion.p>
+          </div>
         </section>
 
         {/* ═══════════════════ STATS ══════════════════ */}
@@ -622,19 +645,94 @@ export default function Home() {
                     background: "#111111",
                     border: "1px solid rgba(255,255,255,0.06)",
                     borderRadius: 16,
-                    padding: 40,
                     position: "relative",
                     overflow: "hidden",
                     transition: "all 0.3s",
                   }}
                 >
-                  <div style={goldBar} />
-                  <h3 style={{ color: "#F5F0E8", fontSize: 20, fontWeight: 500, marginBottom: 16 }}>
-                    {s.title}
-                  </h3>
-                  <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 14, lineHeight: 1.8 }}>
-                    {s.body}
-                  </p>
+                  {/* Card top image */}
+                  <div style={{ position: "relative", height: 160, overflow: "hidden" }}>
+                    <img
+                      src={s.img}
+                      alt={s.title}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.4 }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        height: 60,
+                        background: "linear-gradient(to top, #111111, transparent)",
+                      }}
+                    />
+                  </div>
+                  <div style={{ padding: 40 }}>
+                    <div style={goldBar} />
+                    <h3 style={{ color: "#F5F0E8", fontSize: 20, fontWeight: 500, marginBottom: 16 }}>
+                      {s.title}
+                    </h3>
+                    <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 14, lineHeight: 1.8 }}>
+                      {s.body}
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </section>
+
+        {/* ═════════════════ PREMIUM SELECTIONS ════════ */}
+        <section style={{ padding: "120px 24px", maxWidth: 1152, margin: "0 auto" }}>
+          <FadeIn>
+            <p style={eyebrowStyle}>What we pour</p>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 style={{ ...headingStyle(), marginBottom: 20 }}>Only the good stuff</h2>
+          </FadeIn>
+          <FadeIn delay={0.15}>
+            <p style={{ ...bodyStyle, maxWidth: 560, marginBottom: 60 }}>
+              From Clase Azul and Don Julio to Veuve Clicquot and Hennessy — we
+              stock premium spirits, champagnes, wines, and beers. Your guests
+              won&apos;t be drinking house.
+            </p>
+          </FadeIn>
+          <div className="grid-3" style={{ gap: 20 }}>
+            {[
+              { img: "/images/whiskey.jpg", label: "Spirits" },
+              { img: "/images/champagne.jpg", label: "Champagne & wine" },
+              { img: "/images/cocktail-2.jpg", label: "Signature cocktails" },
+            ].map((item, i) => (
+              <FadeIn key={i} delay={0.2 + i * 0.1}>
+                <div
+                  style={{
+                    aspectRatio: "3/4",
+                    borderRadius: 16,
+                    overflow: "hidden",
+                    position: "relative",
+                  }}
+                >
+                  <img
+                    src={item.img}
+                    alt={item.label}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: "50%",
+                      background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)",
+                    }}
+                  />
+                  <div style={{ position: "absolute", bottom: 24, left: 24 }}>
+                    <span style={{ color: "#fff", fontSize: 16, fontWeight: 500 }}>
+                      {item.label}
+                    </span>
+                  </div>
                 </div>
               </FadeIn>
             ))}
@@ -771,17 +869,16 @@ export default function Home() {
                 style={{
                   aspectRatio: "4/5",
                   width: "100%",
-                  background: "rgba(255,255,255,0.03)",
                   borderRadius: 20,
-                  border: "1px solid rgba(255,255,255,0.05)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  overflow: "hidden",
+                  border: "1px solid rgba(201,169,110,0.15)",
                 }}
               >
-                <span style={{ color: "rgba(255,255,255,0.08)", fontSize: 11, letterSpacing: 4 }}>
-                  PHOTO
-                </span>
+                <img
+                  src="/images/bartender.jpg"
+                  alt="Bartender at work"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               </div>
             </FadeIn>
 
@@ -875,6 +972,81 @@ export default function Home() {
             <p style={{ color: "rgba(255,255,255,0.25)", fontSize: 14, marginTop: 32 }}>
               — Sarah &amp; James, Warehouse Wedding, Collingwood
             </p>
+          </FadeIn>
+        </section>
+
+        {/* ═══════════════════ GALLERY ════════════════ */}
+        <section id="gallery" style={{ padding: "160px 24px" }}>
+          <div style={{ maxWidth: 1152, margin: "0 auto" }}>
+            <FadeIn>
+              <p style={eyebrowStyle}>Past events</p>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <h2 style={{ ...headingStyle(), marginBottom: 60 }}>
+                Every event tells a story
+              </h2>
+            </FadeIn>
+          </div>
+          <FadeIn delay={0.2}>
+            <div
+              className="gallery-scroll"
+              style={{
+                display: "flex",
+                gap: 16,
+                overflowX: "auto",
+                paddingBottom: 20,
+                paddingLeft: "max(24px, calc((100vw - 1152px) / 2))",
+                paddingRight: 24,
+              }}
+            >
+              {[
+                { img: "/images/cocktail-1.jpg", title: "Signature cocktails", sub: "Crafted for the occasion" },
+                { img: "/images/bar-setup.jpg", title: "Premium bar setup", sub: "Sleek, professional, ready to serve" },
+                { img: "/images/event-1.jpg", title: "Private celebrations", sub: "Birthdays, milestones, memories" },
+                { img: "/images/event-2.jpg", title: "Corporate events", sub: "Impressing clients since 1999" },
+                { img: "/images/bottles.jpg", title: "Top-shelf selections", sub: "Only the best makes our bar" },
+                { img: "/images/event-3.jpg", title: "Festival bars", sub: "High volume, high energy" },
+              ].map((card, i) => (
+                <div
+                  key={i}
+                  style={{
+                    flexShrink: 0,
+                    width: 340,
+                    height: 420,
+                    borderRadius: 16,
+                    overflow: "hidden",
+                    position: "relative",
+                  }}
+                >
+                  <img
+                    src={card.img}
+                    alt={card.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: "50%",
+                      background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-end",
+                      padding: 24,
+                    }}
+                  >
+                    <span style={{ color: "#fff", fontSize: 14, fontWeight: 500 }}>
+                      {card.title}
+                    </span>
+                    <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 12, marginTop: 4 }}>
+                      {card.sub}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </FadeIn>
         </section>
 
